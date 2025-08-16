@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Update Job{% endblock %}
+
+{% block content %}
+    <h1>Update Job Opening</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="{{ form.job_title.id_for_label }}" class="form-label">Job Title</label>
+            <input type="text" class="form-control" id="{{ form.job_title.id_for_label }}" name="{{ form.job_title.name }}" value="{{ form.job_title.value|default:'' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.job_description.id_for_label }}" class="form-label">Job Description</label>
+            <textarea class="form-control" id="{{ form.job_description.id_for_label }}" name="{{ form.job_description.name }}" rows="5" required>{{ form.job_description.value|default:'' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.min_offer.id_for_label }}" class="form-label">Minimum Offer</label>
+            <input type="number" class="form-control" id="{{ form.min_offer.id_for_label }}" name="{{ form.min_offer.name }}" value="{{ form.min_offer.value|default:'' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.max_offer.id_for_label }}" class="form-label">Maximum Offer</label>
+            <input type="number" class="form-control" id="{{ form.max_offer.id_for_label }}" name="{{ form.max_offer.name }}" value="{{ form.max_offer.value|default:'' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="{{ form.location.id_for_label }}" class="form-label">Location</label>
+            <input type="text" class="form-control" id="{{ form.location.id_for_label }}" name="{{ form.location.name }}" value="{{ form.location.value|default:'' }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ job.job_title }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'job_list' %}" class="btn btn-secondary mb-3">Back to List</a>
+
+    {% if not user.is_authenticated %}
+        <div class="alert alert-danger" role="alert">
+            You are unauthorized! Please <a href="{% url 'admin:login' %}">sign in</a>.
+        </div>
+    {% else %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h1 class="card-title">{{ job.job_title }}</h1>
+                <p class="card-text"><strong>Description:</strong> {{ job.job_description }}</p>
+                <p class="card-text"><strong>Location:</strong> {{ job.location }}</p>
+                <p class="card-text"><strong>Salary Range:</strong> ${{ job.min_offer }} - ${{ job.max_offer }}</p>
+            </div>
+        </div>
+
+        {% if is_admin %}
+            <div class="d-flex justify-content-end mb-3">
+                <a href="{% url 'job_update' job.pk %}" class="btn btn-warning me-2">Edit</a>
+                <a href="{% url 'job_delete' job.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+
+            <h2>Applicants</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Applied Date</th>
+                        <th>Resume</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for applicant in applicants %}
+                        <tr>
+                            <td>{{ applicant.user.username }}</td>
+                            <td>{{ applicant.user.email }}</td>
+                            <td>{{ applicant.applied_date }}</td>
+                            <td><a href="{{ applicant.resume.url }}" target="_blank">View Resume</a></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center">No applicants yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Apply for this Job</h2>
+                    <form method="post" action="{% url 'apply_for_job' job.pk %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="{{ form.resume.id_for_label }}" class="form-label">Upload Resume</label>
+                            <input type="file" class="form-control" name="{{ form.resume.name }}" id="{{ form.resume.id_for_label }}" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Apply</button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>

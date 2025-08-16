@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Job{% endblock %}
+
+{% block content %}
+    <div class="card text-center">
+        <div class="card-body">
+            <h1 class="card-title text-danger">Confirm Deletion</h1>
+            <p class="card-text">Are you sure you want to delete the job opening for "{{ object.job_title }}"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, I'm sure</button>
+                <a href="{% url 'job_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+*.pyc
+__pycache__/
+
+*.log
+local_settings.py
+db.sqlite3
+
+.venv/
+venv/
+env/
+
+.idea/
+*.sublime-workspace
+.vscode/
